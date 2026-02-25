@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABK Tech.Ng | Software & Web Development</title>
+
+<!-- Favicon (green microchip logo in base64) -->
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABgUlEQVQ4T42TP0jDUBjHf8+KxI0kKU8N4m9gB40d0ERJ1lU7xG+4aG/EOEQShbH9tqSb8gFJeK6K1iHqk0gq3VJR9u1j3cfPOfd3vH/4HuhwCRp3AB8TBLgAZxkoQWm6DtvT7RAIXgJk+1C5UGKQZveMW+gr0iKICQX8AG6kO+6krzJp9r1rEmWhJ6pKJJ4lLqDCp+FfBOqKYUyoV5/SiG/iu5DCg6z0Z4mmlqj0iwwB+3EKX13xHcRHEx/14y7s/TrC0srlra+Z++DxUZ4D1Wr1gwwm+/Kx9IA3f4Nxo8v3N2fB+IXEKnRZqleocA3xI8+j6p9H44s1iCEeEWd5Vn5iHRNcVz0FfV0m9TIqvUPMOMyZfqDXwLfR9TlnJ5VZrHnWQe8gG+m+zt0eApzPkDpy/fdS7e43ZkNnL0/n7+h1S7h7HnU/kWq9Zzp9CPT0gUisKQNK0EnH32cX6Vn7ZT0cKk+QHziHfUBH4A1hX1zqv6NokAAAAASUVORK5CYII=">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Particle.js -->
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.0/ScrollTrigger.min.js"></script>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Montserrat', sans-serif; }
+body { background:#0f111a; color:#fff; overflow-x:hidden; scroll-behavior:smooth; }
+
+/* HEADER / NAV */
+header { position:fixed; top:0; width:100%; display:flex; justify-content:space-between; align-items:center; padding:20px 50px; background:rgba(15,17,26,0.95); backdrop-filter:blur(8px); z-index:1000; }
+header .logo { font-size:1.8rem; font-weight:700; color:#00ff7f; text-shadow:0 0 5px #00ff7f,0 0 10px #00ff7f; }
+nav ul { display:flex; gap:30px; list-style:none; }
+nav ul li { position:relative; cursor:pointer; transition:0.3s; }
+nav ul li::after { content:''; position:absolute; width:0; height:2px; background:#00ff7f; left:0; bottom:-5px; transition:0.3s; }
+nav ul li:hover::after { width:100%; }
+
+/* SECTIONS */
+section { padding:120px 50px; min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; position:relative; z-index:1; background-attachment:fixed; background-size:cover; background-position:center; }
+
+/* HERO */
+#hero { background:url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1950&q=80') no-repeat center center; background-size:cover; overflow:hidden; }
+#hero::after { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(15,17,26,0.6); z-index:0; }
+#hero h1 { font-size:3rem; margin-bottom:20px; color:#00ff7f; text-shadow:0 0 15px #00ff7f,0 0 30px #00ff7f; position:relative; z-index:1; }
+#hero p, #time { position:relative; z-index:1; }
+
+/* HEADINGS */
+h2 { font-size:2rem; margin-bottom:20px; color:#00ff7f; text-shadow:0 0 5px #00ff7f,0 0 15px #00ff7f; }
+.gradient-text { background: linear-gradient(90deg,#00ff7f,#00ffd1,#00ff7f,#00ffd1); background-size:300% 300%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:gradientAnim 5s ease infinite; }
+@keyframes gradientAnim { 0%{background-position:0 0;}50%{background-position:100% 0;}100%{background-position:0 0;} }
+
+/* CARDS / SERVICES */
+.services-container { display:flex; flex-wrap:wrap; justify-content:center; gap:30px; margin-top:20px; }
+.service-card { background:rgba(28,31,42,0.9); padding:30px; border-radius:15px; width:250px; text-align:left; cursor:pointer; transition: transform 0.3s, box-shadow 0.3s; border:1px solid #00ff7f; }
+.service-card:hover { transform:translateY(-15px); box-shadow:0 0 20px #00ff7f,0 0 40px #00ff7f inset,0 0 60px #00ff7f; }
+.service-card h3 { margin-bottom:10px; color:#00ff7f; }
+.service-card p { color:#ccc; font-size:0.95rem; }
+
+/* CONTACT */
+#contact p { margin-bottom:10px; }
+.btn { display:inline-block; margin-top:20px; padding:12px 25px; background:#00ff7f; color:#0f111a; text-decoration:none; border-radius:5px; }
+
+/* FOOTER */
+footer { background:#0f111a; padding:30px 50px; text-align:center; color:#666; font-size:0.9rem; }
+
+/* ANIMATIONS */
+.fade { opacity:0; transform:translateY(50px); }
+.neon:hover { text-shadow:0 0 10px #00ff7f,0 0 20px #00ff7f,0 0 40px #00ff7f,0 0 60px #00ff7f; }
+
+/* PARTICLES */
+#particles-js { position:absolute; width:100%; height:100%; top:0; left:0; z-index:0; }
+
+@media(max-width:768px){ header { flex-direction:column; gap:10px; padding:20px; } .services-container { flex-direction:column; gap:20px; } #hero h1 { font-size:2.2rem; } }
+</style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<header>
+  <div class="logo neon">ABK Tech.Ng</div>
+  <nav>
+    <ul>
+      <li onclick="scrollToSection('hero')">Home</li>
+      <li onclick="scrollToSection('about')">About</li>
+      <li onclick="scrollToSection('services')">Services</li>
+      <li onclick="scrollToSection('contact')">Contact</li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <h1 class="fade gradient-text" id="greeting">Welcome to ABK Tech.Ng</h1>
+  <p class="fade">We build modern websites, software, and digital solutions for clients worldwide.</p>
+  <p id="time" class="fade"></p>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1950&q=80') no-repeat center center; background-size:cover;">
+  <h2 class="fade gradient-text">About Us</h2>
+  <p class="fade">
+    ABK Tech.Ng is a professional technology company focused on software development, website creation, and digital innovation.
+  </p>
+  <p class="fade">
+    We help businesses and individuals establish powerful online presence using modern technologies.
+  </p>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1950&q=80') no-repeat center center; background-size:cover;">
+  <h2 class="fade gradient-text">Our Services</h2>
+  <div class="services-container">
+    <div class="service-card fade neon"><h3>Website Development</h3><p>Professional responsive websites.</p></div>
+    <div class="service-card fade neon"><h3>Software Development</h3><p>Custom desktop and web software.</p></div>
+    <div class="service-card fade neon"><h3>UI/UX Design</h3><p>Modern and user-friendly interfaces.</p></div>
+    <div class="service-card fade neon"><h3>Technical Support</h3><p>System maintenance and upgrades.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:url('https://images.unsplash.com/photo-1521790366323-6e6f4f6b9b92?auto=format&fit=crop&w=1950&q=80') no-repeat center center; background-size:cover;">
+  <h2 class="fade gradient-text">Contact Us</h2>
+  <p class="fade">📧 Email: abktechng@gmail.com</p>
+  <p class="fade">📱 Phone / WhatsApp: +2347046644623</p>
+  <p class="fade">📍 Location: Worldwide</p>
+  <a href="https://wa.me/2347046644623" class="btn fade">Chat on WhatsApp</a>
+</section>
+
+<footer>&copy; 2026 ABK Tech.Ng. All Rights Reserved.</footer>
+
+<script>
+// SCROLL TO SECTION
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+// GREETING + LIVE TIME
+function updateGreetingAndTime(){
+  const now=new Date(); 
+  const hours=now.getHours(); 
+  let greeting="Welcome to ABK Tech.Ng";
+  if(hours>=5 && hours<12) greeting="Good Morning 👋 Welcome to ABK Tech.Ng";
+  else if(hours>=12 && hours<17) greeting="Good Afternoon 👋 Welcome to ABK Tech.Ng";
+  else if(hours>=17 && hours<21) greeting="Good Evening 👋 Welcome to ABK Tech.Ng";
+  else greeting="Welcome! Working late with ABK Tech.Ng";
+  document.getElementById("greeting").textContent=greeting;
+  document.getElementById("time").textContent=`Current Date: ${now.toDateString()} | Current Time: ${now.toLocaleTimeString()}`;
+}
+setInterval(updateGreetingAndTime,1000);
+updateGreetingAndTime();
+
+// PARTICLES.JS
+tsParticles.load("particles-js",{
+  particles:{
+    number:{value:60},
+    color:{value:"#00ff7f"},
+    shape:{type:"circle"},
+    opacity:{value:0.5},
+    size:{value:3},
+    move:{enable:true,speed:1,direction:"none",outMode:"out"},
+    line_linked:{enable:true,distance:150,color:"#00ff7f",opacity:0.3,width:1}
+  },
+  interactivity:{
+    events:{onhover:{enable:true,mode:"repulse"},onclick:{enable:true,mode:"push"}},
+    modes:{repulse:{distance:100},push:{particles_nb:4}}
+  },
+  retina_detect:true
+});
+
+// GSAP SCROLL ANIMATIONS
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.fade').forEach((elem)=>{
+  gsap.from(elem,{opacity:0,y:50,duration:1,scrollTrigger:{trigger:elem,start:"top 80%",toggleActions:"play none none none"}});
+});
+</script>
+
+</body>
+        </html>
